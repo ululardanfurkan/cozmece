@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çözmece Oyunları</title>
+<meta name="description" content="Çözmece: Su Yolu, At Avı ve Altın Avı. Kafa yoran, elden bırakılmayan bulmaca oyunları. Yakında App Store'da.">
+<meta name="theme-color" content="#14121f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb627'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%2314121f'%3EÇ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14121f;--paper:#fff8ec;--gold:#ffb627;--orange:#ff7a1a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h2{font-family:"Lilita One","Nunito",sans-serif;font-weight:400;font-size:clamp(36px,5vw,56px);letter-spacing:.5px}
+h3{font-size:19px;font-weight:900}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.mark{font-family:"Lilita One","Nunito",sans-serif;font-weight:400;background:linear-gradient(180deg,#ffd45a,#ff9a1a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2a00)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(20,18,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.nav .mark{font-size:30px;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;font-weight:800;font-size:15px;color:#cfc8e0;padding:10px 12px;border-radius:10px}
+.nav a.l:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 0%,#3a2a5c,transparent 70%),var(--ink);text-align:center}
+.hero .wrap{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(72px,13vw,150px);line-height:.9}
+.hero h1 .mark{filter:drop-shadow(0 6px 0 #5a2a00) drop-shadow(0 18px 40px rgba(255,150,30,.35))}
+.hero .sub{font-size:clamp(19px,2.2vw,24px);font-weight:800;margin-top:18px}
+.hero .lead{color:#cfc8e0;max-width:58ch;margin:12px auto 0}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:860px;margin:clamp(36px,5vw,56px) auto 0}
+.tile{display:block;text-decoration:none;border-radius:28px;overflow:hidden;aspect-ratio:1;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.08);transition:transform .25s}
+.tile:nth-child(1){transform:rotate(-5deg) translateY(10px)}
+.tile:nth-child(3){transform:rotate(5deg) translateY(10px)}
+.tile:hover{transform:rotate(0) translateY(-6px)}
+.tile img,.tile svg{width:100%;height:100%;object-fit:cover}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:860px;margin:22px auto 0;font-weight:900;font-size:15px;color:#cfc8e0}
+
+/* game bands */
+.game{padding:clamp(64px,9vw,112px) 0}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.game.flip .pic{order:2}
+.tag{display:inline-block;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.game .lead{font-size:18px;margin-top:16px;max-width:56ch}
+.feats{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.feats li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.feats b{display:block;font-size:17px}
+.feats span{font-size:15.5px;opacity:.82}
+.dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:16px}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:900}
+.soon svg{width:20px;height:20px}
+
+/* su yolu */
+.su{background:linear-gradient(180deg,#0f2a2d,#12333a);color:#e8f6f8}
+.su .tag{background:#173f45;color:#6fd6f2}
+.su h2{color:#7fe0ff}
+.su .dot{background:#1d4a52;color:#7fe0ff}
+.su .soon{background:#1f86b8;color:#fff}
+.su .pic{position:relative;height:clamp(460px,52vw,620px)}
+.su .logo{position:absolute;left:0;top:6%;width:62%;border-radius:26px;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.phone{position:absolute;aspect-ratio:390/844;border-radius:32px;background:#050a0c;padding:8px;box-shadow:0 28px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.07)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:25px}
+.su .phone{right:2%;top:0;width:clamp(200px,22vw,268px);transform:rotate(4deg)}
+
+/* at avı */
+.at{background:#2a1a10;background-image:repeating-conic-gradient(rgba(255,255,255,.035) 0 25%,transparent 0 50%);background-size:96px 96px;color:#fbefdc}
+.at .tag{background:#5b3a1f;color:#ffd27a}
+.at h2{color:#ffc94a}
+.at .dot{background:#5b3a1f;color:#ffd27a}
+.at .soon{background:#ffc94a;color:#2a1a10}
+.at .pic{position:relative}
+.at .logo{width:100%;max-width:520px;margin:0 auto;border-radius:30px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.animals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.animals div{background:rgba(255,255,255,.06);border:1px solid rgba(255,201,74,.25);border-radius:16px;padding:12px 10px;text-align:center}
+.animals b{display:block;font-size:16px;color:#ffc94a}
+.animals span{font-size:14px;opacity:.85}
+
+/* altın avı */
+.al{background:linear-gradient(180deg,#8fd3f4 0,#bfe6f7 22%,#dfb53a 22%,#c99a26 100%);color:#2b1d05}
+.al .text{background:rgba(255,248,230,.92);border-radius:28px;padding:clamp(24px,3.5vw,40px);box-shadow:0 20px 50px rgba(80,50,0,.25)}
+.al .tag{background:#2b1d05;color:#ffd24a}
+.al h2{color:#7a4a00}
+.al .dot{background:#ffd24a;color:#2b1d05}
+.al .soon{background:#2b1d05;color:#ffd24a}
+.al .pic svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(60,35,0,.35))}
+.al .note{font-size:13px;opacity:.7;margin-top:10px;text-align:center}
+@media (prefers-reduced-motion:no-preference){#hook{animation:swing 3.2s ease-in-out infinite;transform-origin:300px 70px}}
+@keyframes swing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+
+/* footer */
+.cta{background:var(--ink);text-align:center;padding:clamp(56px,8vw,96px) 0}
+.cta .lead{color:#cfc8e0;max-width:56ch;margin:14px auto 0}
+.cta .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:28px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:900;text-decoration:none;box-shadow:0 7px 0 #b37400}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:#9a92b0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#cfc8e0}
+
+@media(max-width:860px){.game .wrap{grid-template-columns:minmax(0,1fr)}.game.flip .pic{order:0}.nav a.l{display:none}}
+@media(max-width:600px){.su .pic{height:420px}.su .logo{width:70%}.su .phone{width:180px}.names{font-size:13px}.tile{border-radius:18px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Ana menü">
+  <div class="wrap">
+    <a class="mark" href="#top">ÇÖZMECE</a>
+    <a class="l" href="#su-yolu">Su Yolu</a>
+    <a class="l" href="#at-avi">At Avı</a>
+    <a class="l" href="#altin-avi">Altın Avı</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1><span class="mark">ÇÖZMECE</span></h1>
+    <p class="sub">Kafa yoran, elden bırakılmayan bulmaca oyunları</p>
+    <p class="lead">Boruları birleştir, atınla avını kovala, kancanla altının gramını tuttur. Her Çözmece oyunu kısa, anlaşılır ve bir o kadar da düşündürücü.</p>
+    <div class="shelf">
+      <a class="tile" href="#su-yolu" aria-label="Su Yolu"><img src="assets/suyolu-logo.jpg" alt="Çözmece Su Yolu logosu"></a>
+      <a class="tile" href="#at-avi" aria-label="At Avı"><img src="assets/atavi-logo.jpg" alt="Çözmece At Avı logosu"></a>
+      <a class="tile" href="#altin-avi" aria-label="Altın Avı"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#dfb53a"/><rect width="400" height="150" fill="#8fd3f4"/><path d="M0 150h400v12H0z" fill="#7a5a12"/><circle cx="110" cy="290" r="36" fill="#ffd84a" stroke="#a87400" stroke-width="6"/><circle cx="270" cy="320" r="24" fill="#ffd84a" stroke="#a87400" stroke-width="5"/><circle cx="300" cy="235" r="16" fill="#ffd84a" stroke="#a87400" stroke-width="4"/><path d="M180 255l26-14 22 10 4 26-28 12-22-12z" fill="#8a7f72" stroke="#5c5348" stroke-width="5"/><path d="M200 112v48" stroke="#5b3a1f" stroke-width="5"/><path d="M186 160h28l-4 16h-20z" fill="#6b4a2a"/><text x="200" y="82" font-family="Lilita One,Arial Black" font-size="58" text-anchor="middle" fill="#fff" stroke="#7a4a00" stroke-width="10" paint-order="stroke">ALTIN AVI</text></svg></a>
+    </div>
+    <div class="names"><span>Su Yolu</span><span>At Avı</span><span>Altın Avı</span></div>
+  </div>
+</header>
+
+<main>
+<section class="game su" id="su-yolu">
+  <div class="wrap">
+    <div class="pic">
+      <img class="logo" src="assets/suyolu-logo.jpg" alt="Çözmece Su Yolu logosu" loading="lazy">
+      <div class="phone"><img src="assets/suyolu-oyun.jpg" alt="Su Yolu oyun ekranı: cam borularla dolu bir tahta" loading="lazy"></div>
+    </div>
+    <div class="text">
+      <span class="tag">Boru bulmacası</span>
+      <h2>Su Yolu</h2>
+      <p class="lead">Basınç dolmadan panelleri aç, boruları yer değiştir ve suyu vanadan gidere ulaştır. Ne kadar kısa yol, o kadar yüksek puan.</p>
+      <ul class="feats">
+        <li><i class="dot">1</i><div><b>100 bölümlük Cam Boru haritası</b><span>Kilitli borular, kırık parçalar, elektrik kabloları ve yavaşlayan su ile adım adım zorlaşır.</span></div></li>
+        <li><i class="dot">2</i><div><b>Üç joker</b><span>Basınç Düşür, Yolları Aç ve Gider Aç ile zor anlarda nefes al.</span></div></li>
+        <li><i class="dot">3</i><div><b>Ek bölümler</b><span>Engelsiz, Döndürmeli ve Süzgeçli akış modlarında zorluğu sen seç.</span></div></li>
+        <li><i class="dot">4</i><div><b>Arkadaşınla canlı yarış</b><span>Aynı bölümü aynı anda başlatın, önce bitiren kazansın.</span></div></li>
+      </ul>
+      <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yakında App Store'da</span>
+    </div>
+  </div>
+</section>
+
+<section class="game at flip" id="at-avi">
+  <div class="wrap">
+    <div class="pic">
+      <img class="logo" src="assets/atavi-logo.jpg" alt="Çözmece At Avı logosu: satranç tahtasında at, tavşan, kaplumbağa ve devekuşu" loading="lazy">
+    </div>
+    <div class="text">
+      <span class="tag">Satranç bulmacası</span>
+      <h2>At Avı</h2>
+      <p class="lead">Tahtada yalnızca bir atın var. Her hamlende av da kaçıyor. L hareketlerini iyi planla, avını köşeye sıkıştır.</p>
+      <div class="animals">
+        <div><b>Kaplumbağa</b><span>1 kare kaçar</span></div>
+        <div><b>Tavşan</b><span>2 kare kaçar</span></div>
+        <div><b>Devekuşu</b><span>3 kare kaçar</span></div>
+      </div>
+      <ul class="feats">
+        <li><i class="dot">♝</i><div><b>Bekçiler</b><span>Fil, kale ve vezir avı korur. Yanlış kareye basan at yenir.</span></div></li>
+        <li><i class="dot">♞</i><div><b>Av günleri</b><span>Her gün yeni bir av; sonunda üç hayvan aynı tahtada.</span></div></li>
+        <li><i class="dot">★</i><div><b>Amatörden profesyonele</b><span>Günleri bitir, Profesyonel Avcı ol ve tehlikeli kareleri görmeden oyna.</span></div></li>
+      </ul>
+      <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yakında</span>
+    </div>
+  </div>
+</section>
+
+<section class="game al" id="altin-avi">
+  <div class="wrap">
+    <div class="pic">
+      <svg viewBox="0 0 600 520" role="img" aria-label="Sallanan kancanın altında yer altındaki altınlar ve taşlar">
+        <rect x="0" y="0" width="600" height="520" rx="32" fill="#dfb53a"/>
+        <path d="M0 32Q0 0 32 0h536q32 0 32 32v118H0z" fill="#8fd3f4"/>
+        <path d="M0 150h600v14H0z" fill="#7a5a12"/>
+        <g fill="#c99a26"><circle cx="70" cy="230" r="5"/><circle cx="520" cy="210" r="4"/><circle cx="430" cy="470" r="6"/><circle cx="150" cy="460" r="4"/><circle cx="330" cy="390" r="3"/></g>
+        <rect x="250" y="40" width="100" height="56" rx="12" fill="#6b4a2a"/><circle cx="300" cy="68" r="20" fill="#8b6239" stroke="#4a2f17" stroke-width="5"/><circle cx="300" cy="68" r="5" fill="#4a2f17"/>
+        <g id="hook"><path d="M300 70v190" stroke="#4a2f17" stroke-width="4"/><path d="M300 260c-22 0-30 14-30 26M300 260c22 0 30 14 30 26" fill="none" stroke="#6b4a2a" stroke-width="9" stroke-linecap="round"/><circle cx="300" cy="258" r="9" fill="#4a2f17"/></g>
+        <g stroke="#a87400" stroke-width="5"><ellipse cx="120" cy="330" rx="48" ry="40" fill="#ffd84a"/><ellipse cx="470" cy="360" rx="34" ry="30" fill="#ffd84a"/><ellipse cx="250" cy="450" rx="26" ry="22" fill="#ffd84a"/><ellipse cx="540" cy="460" rx="18" ry="16" fill="#ffd84a"/></g>
+        <g fill="#fff6c2" opacity=".8"><ellipse cx="104" cy="314" rx="12" ry="8"/><ellipse cx="460" cy="348" rx="8" ry="6"/></g>
+        <path d="M330 300l38-20 32 14 6 38-40 18-32-18z" fill="#8a7f72" stroke="#5c5348" stroke-width="5"/>
+        <path d="M60 430l30-16 26 10 4 28-30 12-26-12z" fill="#8a7f72" stroke="#5c5348" stroke-width="5"/>
+        <g font-family="Nunito,Arial" font-weight="900" font-size="22" text-anchor="middle" fill="#2b1d05"><text x="120" y="338">40 g</text><text x="470" y="367">20 g</text><text x="250" y="457">10 g</text></g>
+        <g transform="translate(26 22)"><rect width="150" height="54" rx="14" fill="#fff8e6" stroke="#2b1d05" stroke-width="3"/><text x="75" y="24" font-family="Nunito,Arial" font-weight="800" font-size="14" text-anchor="middle" fill="#7a4a00">HEDEF</text><text x="75" y="45" font-family="Nunito,Arial" font-weight="900" font-size="20" text-anchor="middle" fill="#2b1d05">100 g</text></g>
+      </svg>
+      <p class="note">Temsilî çizim. Oyun görselleri yayınla birlikte eklenecek.</p>
+    </div>
+    <div class="text">
+      <span class="tag">Kanca bulmacası</span>
+      <h2>Altın Avı</h2>
+      <p class="lead">Kancanı sal, yer altındaki altınları çek ve hedef gramı tuttur. Ama dikkat: hurdalar toplamından düşer. Her bölümün birden fazla çözümü var.</p>
+      <ul class="feats">
+        <li><i class="dot">⚖</i><div><b>Hedef gramı tuttur</b><span>Doğru altınları doğru sırayla çek, tam hedefe ulaş.</span></div></li>
+        <li><i class="dot">☀</i><div><b>Mevsimler</b><span>Yaz başında başlarsın; her bölüm bir hafta, mevsimler makaranı etkiler.</span></div></li>
+        <li><i class="dot">⛏</i><div><b>Pazar Yeri ve Kasa</b><span>Yeni makaralar ve pençeler al, biriken altını Kasa'da bozdur.</span></div></li>
+        <li><i class="dot">♛</i><div><b>Madenciler sıralaması</b><span>Servetini büyüt, en zengin madenciler arasına gir.</span></div></li>
+      </ul>
+      <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yakında App Store ve Google Play'de</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2><span class="mark">Hangisini ilk oynayacaksın?</span></h2>
+    <p class="lead">Çözmece oyunları çok yakında telefonunda. Bu arada atasözü bulmacamız Sözmece'yi deneyebilirsin.</p>
+    <a class="btn" href="https://ululardanfurkan.github.io/sozmece/">Sözmece'yi keşfet</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Furkan Ulu. Tüm hakları saklıdır.</span>
+    <span>Çözmece: Su Yolu · At Avı · Altın Avı</span>
+  </div>
+</footer>
+</body>
+</html>
