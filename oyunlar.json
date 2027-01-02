@@ -1,0 +1,174 @@
+{
+  "surum": 1,
+  "guncelleme": "2027-01-02",
+  "oyunlar": [
+    {
+      "id": "sozmece",
+      "sira": 1,
+      "ad": {
+        "tr": "Sözmece",
+        "en": "Sözmece"
+      },
+      "aciklama": {
+        "tr": "Atasözlerini ve deyimleri yaşayarak çöz.",
+        "en": "Puzzles that act out Turkish proverbs."
+      },
+      "ikon": "sozmece.webp",
+      "ios": {
+        "yayinda": true,
+        "appStoreId": "6829354511"
+      },
+      "android": {
+        "yayinda": true,
+        "paket": "com.furkanulu.sozmece"
+      }
+    },
+    {
+      "id": "at-avi",
+      "sira": 2,
+      "ad": {
+        "tr": "Çözmece: At Avı",
+        "en": "Çözmece: At Avı"
+      },
+      "aciklama": {
+        "tr": "Atınla kaçan hayvanları yakala.",
+        "en": "Catch the fleeing animals with your knight."
+      },
+      "ikon": "at-avi.webp",
+      "ios": {
+        "yayinda": true,
+        "appStoreId": "6833598326"
+      },
+      "android": {
+        "yayinda": true,
+        "paket": "com.furkanulu.cozmeceatavi"
+      }
+    },
+    {
+      "id": "su-yolu",
+      "sira": 3,
+      "ad": {
+        "tr": "Çözmece: Su Yolu",
+        "en": "Çözmece: Su Yolu"
+      },
+      "aciklama": {
+        "tr": "Boruları diz, suyu gidere ulaştır.",
+        "en": "Lay the pipes and guide the water."
+      },
+      "ikon": "su-yolu.webp",
+      "ios": {
+        "yayinda": true,
+        "appStoreId": "6840328096"
+      },
+      "android": {
+        "yayinda": true,
+        "paket": "com.cozmece.suyolu"
+      }
+    },
+    {
+      "id": "altin-avi",
+      "sira": 4,
+      "ad": {
+        "tr": "Çözmece: Altın Avı",
+        "en": "Çözmece: Altın Avı"
+      },
+      "aciklama": {
+        "tr": "Kancayla altın çek, hedef grama ulaş.",
+        "en": "Hook the gold and hit the target weight."
+      },
+      "ikon": "altin-avi.webp",
+      "ios": {
+        "yayinda": true,
+        "appStoreId": "6840229700"
+      },
+      "android": {
+        "yayinda": true,
+        "paket": "com.cozmece.altinavi"
+      }
+    },
+    {
+      "id": "kale-kusatma",
+      "sira": 5,
+      "ad": {
+        "tr": "Çözmece: Kale Kuşatma",
+        "en": "Peekalock: Castle Siege"
+      },
+      "aciklama": {
+        "tr": "Kale fethet, hikâyesini keşfet.",
+        "en": "Conquer castles, uncover tales."
+      },
+      "ikon": "kale-kusatma.webp",
+      "ios": {
+        "yayinda": true,
+        "appStoreId": "6849265679"
+      },
+      "android": {
+        "yayinda": false,
+        "paket": "com.furkanulu.kalekusatma"
+      }
+    },
+    {
+      "id": "sozmece-emoji",
+      "sira": 6,
+      "ad": {
+        "tr": "Sözmece-Emoji",
+        "en": "Sözmece-Emoji"
+      },
+      "aciklama": {
+        "tr": "Emojilerden atasözünü ve deyimi tahmin et.",
+        "en": "Guess the proverb from the emojis."
+      },
+      "ikon": "sozmece-emoji.webp",
+      "ios": {
+        "yayinda": false,
+        "appStoreId": null
+      },
+      "android": {
+        "yayinda": false,
+        "paket": "com.furkanulu.sozmece.emoji"
+      }
+    },
+    {
+      "id": "kedi-yuvasi",
+      "sira": 7,
+      "ad": {
+        "tr": "Çözmece: Kedi Yuvası",
+        "en": "Cozmece: Catterly"
+      },
+      "aciklama": {
+        "tr": "Düşen kedileri yuvaya yerleştir.",
+        "en": "Fit the falling cats into their home."
+      },
+      "ikon": "kedi-yuvasi.webp",
+      "ios": {
+        "yayinda": false,
+        "appStoreId": null
+      },
+      "android": {
+        "yayinda": false,
+        "paket": "com.furkanulu.cozmece.kediyuvasi"
+      }
+    },
+    {
+      "id": "kivilcim-ve-damla",
+      "sira": 8,
+      "ad": {
+        "tr": "Çözmece: Kıvılcım ve Damla",
+        "en": "Çözmece: Kıvılcım ve Damla"
+      },
+      "aciklama": {
+        "tr": "Ateş ve suyla ormanda birlikte ilerle.",
+        "en": "Fire and water team up in the forest."
+      },
+      "ikon": "kivilcim-ve-damla.webp",
+      "ios": {
+        "yayinda": false,
+        "appStoreId": null
+      },
+      "android": {
+        "yayinda": false,
+        "paket": "com.furkanulu.cozmece.kivilcimdamla"
+      }
+    }
+  ]
+}
